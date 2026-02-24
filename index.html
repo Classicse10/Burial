@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In Loving Memory - Tolulope Gaskin-Awolusi</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 40px;
+    font-size: 38px;
+}
+
+h2 {
+    color: gold;
+}
+
+.section {
+    padding: 30px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: #111;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.gallery img {
+    width: 100%;
+    max-width: 280px;
+    height: 350px;
+    object-fit: cover;
+    margin: 10px;
+    border-radius: 15px;
+}
+
+.countdown {
+    font-size: 22px;
+    color: gold;
+    margin-top: 15px;
+}
+
+button {
+    background: gold;
+    color: black;
+    border: none;
+    padding: 12px 18px;
+    margin-top: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+input, textarea {
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+    margin: 8px auto;
+    border-radius: 6px;
+    border: none;
+}
+
+.messages {
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+footer {
+    margin: 40px 0;
+    color: #aaa;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>In Loving Memory</h1>
+<h2>Tolulope Gaskin-Awolusi</h2>
+
+<div class="section">
+<p>
+It is with heavy hearts that we announce the passing of a devoted wife,
+a cherished mother, and an amazing friend. She passed away peacefully
+on the 13th of February, 2026.
+</p>
+
+<p>
+We invite you to join us in paying tribute to her remarkable life and the love she gave so freely.
+</p>
+</div>
+
+<div class="section card">
+<h3>Burial Details</h3>
+<p><strong>Date:</strong> Wednesday, 25th of February, 2026</p>
+<p><strong>Time:</strong> 1:00pm</p>
+<p><strong>Location:</strong> Bannockburn Cemetery</p>
+<p><strong>Address:</strong> Bruce St, Bannockburn, Stirling FK7 8UF</p>
+
+<a href="https://www.google.com/maps/search/?api=1&query=Bannockburn+Cemetery+Bruce+St+Bannockburn+Stirling+FK7+8UF" target="_blank">
+<button>Open in Google Maps</button>
+</a>
+
+<div class="countdown" id="countdown"></div>
+</div>
+
+<div class="section gallery">
+<img src="image1.jpg" alt="Memorial Photo 1">
+<img src="image2.jpg" alt="Memorial Photo 2">
+<img src="image3.jpg" alt="Memorial Photo 3">
+</div>
+
+<div class="section">
+<h3>Leave a Condolence Message</h3>
+<input type="text" id="name" placeholder="Your Name">
+<textarea id="message" rows="4" placeholder="Your Message"></textarea>
+<br>
+<button onclick="addMessage()">Submit</button>
+<div class="messages" id="messages"></div>
+</div>
+
+<footer>
+"The Lord gave, and the Lord has taken away; blessed be the name of the Lord."<br>
+Forever in our hearts. Rest peacefully.
+</footer>
+
+<script>
+const burialDate = new Date("February 25, 2026 13:00:00").getTime();
+const countdownElement = document.getElementById("countdown");
+
+setInterval(function() {
+const now = new Date().getTime();
+const distance = burialDate - now;
+
+if (distance < 0) {
+countdownElement.innerHTML = "The burial ceremony is taking place today.";
+return;
+}
+
+const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+countdownElement.innerHTML =
+"Countdown: " + days + "d " + hours + "h " + minutes + "m remaining";
+}, 1000);
+
+function addMessage() {
+const name = document.getElementById("name").value;
+const message = document.getElementById("message").value;
+if (!name || !message) return;
+
+const container = document.getElementById("messages");
+const div = document.createElement("div");
+div.innerHTML = "<strong>" + name + "</strong><p>" + message + "</p><hr>";
+container.prepend(div);
+
+document.getElementById("name").value = "";
+document.getElementById("message").value = "";
+}
+</script>
+
+</body>
+</html>
